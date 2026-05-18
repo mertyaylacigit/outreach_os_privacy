@@ -1,36 +1,506 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Outreach OS Privacy Policy</title>
-</head>
-<body>
-  <h1>Outreach OS Privacy Policy</h1>
-  <p>Last updated: May 18, 2026</p>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Outreach OS Privacy Policy</title>
+    <meta name="description" content="Privacy Policy for the Outreach OS Chrome extension.">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
 
-  <h2>Data handled</h2>
-  <p>Outreach OS handles Google Sheet URLs, Instagram profile URLs, sheet row data, message templates, extension settings, automation logs, and task metrics.</p>
+      :root {
+        color-scheme: dark;
+        --bg: #07080d;
+        --panel: rgba(14, 17, 26, 0.86);
+        --panel-soft: rgba(21, 25, 38, 0.82);
+        --text: #edf6ff;
+        --muted: #8794a8;
+        --line: rgba(148, 163, 184, 0.16);
+        --line-strong: rgba(103, 232, 249, 0.22);
+        --blue: #67e8f9;
+        --blue-dark: #38bdf8;
+        --green: #2dd4bf;
+        --violet: #a78bfa;
+        --gold: #d6b46a;
+        --shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+      }
 
-  <h2>How data is used</h2>
-  <p>This data is used only to run the selected outreach workflow and display status, logs, and settings inside the extension.</p>
+      html {
+        scroll-behavior: smooth;
+      }
 
-  <h2>Storage</h2>
-  <p>Settings, templates, logs, and metrics are stored locally in the user's browser using Chrome extension storage.</p>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 12% -8%, rgba(45, 212, 191, 0.14), transparent 31%),
+          radial-gradient(circle at 96% 10%, rgba(167, 139, 250, 0.16), transparent 32%),
+          linear-gradient(160deg, #05060a 0%, #0a0c13 48%, #0d0914 100%);
+        color: var(--text);
+      }
 
-  <h2>Sharing</h2>
-  <p>We do not sell, rent, or share user data with advertisers or data brokers. We do not transmit user data to our own servers.</p>
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 72%);
+      }
 
-  <h2>Third-party services</h2>
-  <p>The extension accesses Instagram and Google Sheets only as needed for the user-facing workflow.</p>
+      ::selection {
+        color: #03100f;
+        background: rgba(103, 232, 249, 0.82);
+      }
 
-  <h2>Credentials</h2>
-  <p>The extension does not collect or store Instagram passwords, Google passwords, cookies, or access tokens.</p>
+      a {
+        color: var(--blue);
+        font-weight: 800;
+        text-decoration: none;
+      }
 
-  <h2>Limited Use</h2>
-  <p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+      a:hover {
+        text-decoration: underline;
+      }
 
-  <h2>Contact</h2>
-  <p>Contact: mert.yaylaci@gmail.com</p>
-  <p>Name: Mert Yaylaci</p>
-</body>
+      .page {
+        width: min(1040px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 44px 0;
+      }
+
+      .hero {
+        display: grid;
+        gap: 18px;
+        padding: 8px 2px 28px;
+      }
+
+      .brandRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .brandMark {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(103, 232, 249, 0.26);
+        border-radius: 8px;
+        color: #03100f;
+        background: linear-gradient(135deg, var(--green), var(--blue) 56%, var(--violet));
+        box-shadow: 0 0 22px rgba(45, 212, 191, 0.16);
+      }
+
+      .statusPill {
+        flex: 0 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 11px;
+        color: #aeb9c9;
+        background: rgba(255, 255, 255, 0.035);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        max-width: 860px;
+        color: transparent;
+        background-image: linear-gradient(105deg, #2dd4bf, #67e8f9 34%, #3b82f6 66%, #8b5cf6);
+        background-clip: text;
+        -webkit-background-clip: text;
+        font-size: clamp(42px, 8vw, 76px);
+        font-weight: 900;
+        line-height: 0.96;
+      }
+
+      .lede {
+        max-width: 740px;
+        color: #d8e2ef;
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .policyShell {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .sidebar,
+      .policy {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02)),
+          var(--panel);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 18px;
+        display: grid;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .metaBlock {
+        display: grid;
+        gap: 6px;
+      }
+
+      .metaLabel {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .metaValue {
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.4;
+      }
+
+      .navList {
+        display: grid;
+        gap: 6px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+
+      .navList a {
+        border: 1px solid transparent;
+        border-radius: 7px;
+        padding: 8px 9px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .navList a:hover {
+        border-color: rgba(103, 232, 249, 0.24);
+        background: rgba(103, 232, 249, 0.055);
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .policy {
+        overflow: hidden;
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--line);
+      }
+
+      .summaryItem {
+        display: grid;
+        gap: 7px;
+        min-height: 112px;
+        padding: 18px;
+        background: rgba(14, 17, 26, 0.92);
+      }
+
+      .summaryItem strong {
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .summaryItem span {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .content {
+        padding: 24px 26px 28px;
+      }
+
+      section {
+        scroll-margin-top: 24px;
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+        margin-top: 24px;
+      }
+
+      section:first-child {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 0;
+      }
+
+      h2 {
+        margin-bottom: 10px;
+        color: var(--text);
+        font-size: 20px;
+        line-height: 1.25;
+      }
+
+      p,
+      li {
+        color: #d8e2ef;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      ul {
+        display: grid;
+        gap: 8px;
+        margin: 12px 0 0;
+        padding-left: 20px;
+      }
+
+      .note {
+        border: 1px solid rgba(214, 180, 106, 0.18);
+        border-radius: 8px;
+        margin-top: 16px;
+        padding: 13px 14px;
+        color: #d8e2ef;
+        background: rgba(214, 180, 106, 0.06);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .contactBox {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .contactLink,
+      .plainPill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .contactLink {
+        border: 1px solid var(--line-strong);
+        color: #03100f;
+        background: linear-gradient(135deg, var(--green), var(--blue) 54%, var(--violet));
+        box-shadow: 0 12px 28px rgba(45, 212, 191, 0.18);
+      }
+
+      .plainPill {
+        border: 1px solid var(--line);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.055);
+      }
+
+      footer {
+        padding: 22px 2px 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      @media (max-width: 860px) {
+        .policyShell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: static;
+        }
+
+        .navList {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .summary {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          width: min(100% - 24px, 1040px);
+          padding: 24px 0;
+        }
+
+        .brandRow {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .statusPill {
+          align-self: flex-start;
+        }
+
+        .lede {
+          font-size: 16px;
+        }
+
+        .content {
+          padding: 20px;
+        }
+
+        .navList {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="brandRow">
+          <p class="brand"><span class="brandMark">OS</span> Outreach OS</p>
+          <p class="statusPill">Chrome Extension Privacy Policy</p>
+        </div>
+        <h1>Privacy Policy</h1>
+        <p class="lede">
+          This policy explains what data Outreach OS handles, how that data is used, and how users stay in control of locally stored extension information.
+        </p>
+      </header>
+
+      <div class="policyShell">
+        <aside class="sidebar" aria-label="Policy details">
+          <div class="metaBlock">
+            <span class="metaLabel">Last updated</span>
+            <span class="metaValue">May 18, 2026</span>
+          </div>
+          <div class="metaBlock">
+            <span class="metaLabel">Developer</span>
+            <span class="metaValue">Mert Yaylaci</span>
+          </div>
+          <nav class="navList" aria-label="Privacy policy sections">
+            <a href="#data">Data handled</a>
+            <a href="#use">How data is used</a>
+            <a href="#storage">Storage</a>
+            <a href="#sharing">Sharing</a>
+            <a href="#third-party">Third-party services</a>
+            <a href="#credentials">Credentials</a>
+            <a href="#limited-use">Limited Use</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </aside>
+
+        <article class="policy">
+          <div class="summary" aria-label="Privacy summary">
+            <div class="summaryItem">
+              <strong>Local-first storage</strong>
+              <span>Settings, templates, logs, and metrics are stored in the user's browser.</span>
+            </div>
+            <div class="summaryItem">
+              <strong>No data sale</strong>
+              <span>User data is not sold, rented, or shared with advertisers or data brokers.</span>
+            </div>
+            <div class="summaryItem">
+              <strong>No passwords collected</strong>
+              <span>The extension does not collect or store Instagram or Google passwords.</span>
+            </div>
+          </div>
+
+          <div class="content">
+            <section id="data">
+              <h2>Data Handled</h2>
+              <p>Outreach OS handles data that users provide or make available while using the extension.</p>
+              <ul>
+                <li>Google Sheet URLs entered by the user.</li>
+                <li>Instagram profile URLs and row data loaded from a user-provided Google Sheet.</li>
+                <li>DM templates, comment templates, and extension settings.</li>
+                <li>Automation logs, status messages, and task metrics.</li>
+              </ul>
+            </section>
+
+            <section id="use">
+              <h2>How Data Is Used</h2>
+              <p>
+                This data is used only to run the selected Outreach OS workflow, personalize message or comment templates, and display status, logs, and settings inside the extension.
+              </p>
+            </section>
+
+            <section id="storage">
+              <h2>Storage</h2>
+              <p>
+                Settings, templates, logs, and metrics are stored locally in the user's browser using Chrome extension storage. Users can remove extension data by uninstalling the extension.
+              </p>
+            </section>
+
+            <section id="sharing">
+              <h2>Sharing</h2>
+              <p>
+                We do not sell, rent, or share user data with advertisers or data brokers. Outreach OS does not transmit user data to our own servers.
+              </p>
+            </section>
+
+            <section id="third-party">
+              <h2>Third-Party Services</h2>
+              <p>
+                The extension accesses Instagram and Google Sheets only as needed for the user-facing workflow. Google Sheet data is fetched from docs.google.com using the user's browser session.
+              </p>
+              <p class="note">
+                Instagram and Google are third-party services with their own terms and privacy practices. Users are responsible for using Outreach OS in a way that complies with the services they access.
+              </p>
+            </section>
+
+            <section id="credentials">
+              <h2>Credentials</h2>
+              <p>
+                Outreach OS does not collect or store Instagram passwords, Google passwords, cookies, or access tokens.
+              </p>
+            </section>
+
+            <section id="limited-use">
+              <h2>Limited Use</h2>
+              <p>
+                The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+              </p>
+            </section>
+
+            <section id="contact">
+              <h2>Contact</h2>
+              <p>For privacy questions or support requests, contact the developer.</p>
+              <div class="contactBox">
+                <a class="" href="mailto:mert.yaylaci@gmail.com">mert.yaylaci@gmail.com</a>
+                <span class="">Mert Yaylaci</span>
+              </div>
+            </section>
+          </div>
+        </article>
+      </div>
+
+      <footer>
+        Outreach OS Privacy Policy. This page is provided for Chrome Web Store publication and user transparency.
+      </footer>
+    </main>
+  </body>
 </html>
